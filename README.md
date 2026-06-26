@@ -25,44 +25,5 @@ Backend & API (Ready for Integration)
 API Architecture: RESTful API structure (Axios/Fetch)
 Authentication: JWT (JSON Web Tokens) ready
 Blockchain: Polygon (Matic) Network integration planned
-📁 Project Structure
-The repository contains two versions of the frontend to showcase different approaches:
-text
-12345678910111213141516171819202122
-🚀 Getting Started
-Option 1: Running the Static Version (Fastest)
-Navigate to the Frontend folder.
-Open index.html in your browser, or use the VS Code Live Server extension for the best experience.
-Note: The UI uses mock data fallbacks, so it works perfectly without a backend.
-Option 2: Running the React Version (Recommended for UI/UX)
-Open your terminal and navigate to the frontend2 folder:
-bash
-1
-Install the required dependencies:
-bash
-1
-Start the development server:
-bash
-1
-Open http://localhost:3000 to view the app.
-🔌 API Integration Guide
-The frontend is fully prepared to connect to a backend. To connect your own backend:
-Open Frontend/api.js or frontend2/src/utils/api.js.
-Change the API_BASE_URL variable to your backend's URL:
-javascript
-1
-Ensure your backend returns JSON responses matching the structures defined in the frontend mock data (e.g., stats, projects, contributors).
-️ Future Roadmap
-Browser Extensions: Chrome extensions for real-time tracking in Google Docs and Figma.
-Smart Contracts: Deploy Solidity contracts on Polygon for automated certificate minting.
-Advanced AI Models: Integrate LLMs for deeper semantic analysis of document changes.
-Team Workspaces: Allow organizations to manage multiple projects and billing.
-🤝 Contributing
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are greatly appreciated.
-Fork the Project
-Create your Feature Branch (git checkout -b feature/AmazingFeature)
-Commit your Changes (git commit -m 'Add some AmazingFeature')
-Push to the Branch (git push origin feature/AmazingFeature)
-Open a Pull Request
-License
-Distributed under the MIT License. See LICENSE for more information.
+<img width="751" height="558" alt="image" src="https://github.com/user-attachments/assets/ec707008-8b2b-45c8-a74a-d1342b5d7988" />
+.
