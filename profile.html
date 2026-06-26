@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - AuthentiCage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { 50: '#eff6ff', 500: '#3b82f6', 600: '#2563eb', 900: '#0f172a' },
+                        trust: { 500: '#10b981', 600: '#059669' },
+                        ai: { 500: '#8b5cf6', 600: '#7c3aed' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans bg-slate-50 min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center space-x-3 cursor-pointer" onclick="window.location.href='index.html'">
+                        <img src="logo.png" alt="Authenticage Logo" class="w-10 h-10 object-contain">
+                        <span class="text-xl font-bold text-brand-900">AuthentiCage</span>
+                    </div>
+                    <div class="hidden md:ml-10 md:flex md:space-x-8">
+                        <a href="Dashboard.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Dashboard</a>
+                        <a href="Dashboard.html#projects" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Projects</a>
+                        <a href="Dashboard.html#analytics" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">AI Analytics</a>
+                        <a href="Dashboard.html#certificates" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Certificates</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="hidden md:flex items-center px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-900 transition text-sm font-medium" onclick="window.location.href='Dashboard.html'">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Back to Dashboard
+                    </button>
+                    <div class="flex items-center space-x-3">
+                        <div id="navInitials" class="w-8 h-8 bg-gradient-to-br from-brand-500 to-ai-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">JD</div>
+                        <span id="navName" class="text-sm font-medium text-gray-700 hidden md:block">User</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- Page Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-brand-900 mb-2">User Profile</h1>
+            <p class="text-slate-600">Manage your personal information and account details</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column - Avatar Card -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 text-center sticky top-24">
+                    
+                    <!-- Profile Picture Upload Section -->
+                    <div class="relative mb-6">
+                        <div id="profilePictureContainer" class="w-32 h-32 mx-auto rounded-full overflow-hidden bg-gradient-to-br from-brand-500 to-ai-500 flex items-center justify-center shadow-lg cursor-pointer" onclick="document.getElementById('profileImageInput').click()">
+                            <img id="profilePicturePreview" class="w-full h-full object-cover hidden" alt="Profile Picture">
+                            <div id="profilePictureInitials" class="text-4xl font-bold text-white">JJ</div>
+                        </div>
+                        
+                        <!-- Upload Overlay -->
+                        <div class="absolute bottom-0 right-0 bg-brand-600 text-white p-2 rounded-full shadow-lg cursor-pointer hover:bg-brand-900 transition" onclick="document.getElementById('profileImageInput').click()" title="Change Photo">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </div>
+                        
+                        <!-- Hidden File Input -->
+                        <input type="file" id="profileImageInput" class="hidden" accept="image/*" onchange="handleImageUpload(event)">
+                    </div>
+
+                    <h2 id="profileDisplayName" class="text-xl font-bold text-brand-900 mb-1">User Name</h2>
+                    <p id="profileDisplayEmail" class="text-sm text-slate-500 mb-4">user@example.com</p>
+                    <div class="inline-flex items-center px-3 py-1 rounded-full bg-trust-100 text-trust-700 text-xs font-medium">
+                        <span class="w-2 h-2 bg-trust-500 rounded-full mr-2"></span>
+                        Active Member
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-slate-200 space-y-3 text-left">
+                        <div>
+                            <p class="text-xs text-slate-500">Member Since</p>
+                            <p class="text-sm font-medium text-brand-900">June 2026</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500">Projects</p>
+                            <p class="text-sm font-medium text-brand-900">12 Active</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500">Certificates</p>
+                            <p class="text-sm font-medium text-brand-900">5 Issued</p>
+                        </div>
+                    </div>
+
+                    <!-- Remove Photo Button (shown only if photo exists) -->
+                    <button id="removePhotoBtn" onclick="removeProfilePhoto()" class="hidden mt-4 w-full py-2 text-sm text-red-600 border border-red-200 rounded-lg hover:bg-red-50 transition">
+                        Remove Photo
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column - Edit Form -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-900">Personal Information</h3>
+                            <p class="text-sm text-slate-500">Update your details below</p>
+                        </div>
+                        <div id="successMessage" class="hidden items-center px-3 py-1 rounded-full bg-trust-100 text-trust-700 text-xs font-medium">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Saved!
+                        </div>
+                    </div>
+
+                    <form id="profileForm" class="space-y-5">
+                        
+                        <!-- First Name & Last Name -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">First Name *</label>
+                                <input id="firstName" type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-600 focus:border-transparent outline-none transition" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Last Name *</label>
+                                <input id="lastName" type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-600 focus:border-transparent outline-none transition" placeholder="Doe">
+                            </div>
+                        </div>
+
+                        <!-- Email (Read-only) -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+                            <input id="email" type="email" readonly class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 cursor-not-allowed outline-none" placeholder="you@company.com">
+                            <p class="text-xs text-slate-400 mt-1">Email cannot be changed. Contact support for assistance.</p>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Phone Number</label>
+                            <input id="phone" type="tel" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-600 focus:border-transparent outline-none transition" placeholder="+1 (555) 123-4567">
+                        </div>
+
+                        <!-- Age & Place -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Age</label>
+                                <input id="age" type="number" min="13" max="120" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-600 focus:border-transparent outline-none transition" placeholder="25">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Place / Location</label>
+                                <input id="place" type="text" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-600 focus:border-transparent outline-none transition" placeholder="City, Country">
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex items-center justify-end space-x-3 pt-4 border-t border-slate-200">
+                            <button type="button" onclick="window.location.href='Dashboard.html'" class="px-6 py-3 bg-white border border-slate-300 text-slate-700 rounded-xl hover:bg-slate-50 transition font-medium">
+                                Cancel
+                            </button>
+                            <button type="submit" class="px-6 py-3 bg-brand-600 text-white rounded-xl hover:bg-brand-900 transition font-medium shadow-lg shadow-brand-600/20">
+                                Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Security Section -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mt-6">
+                    <h3 class="text-xl font-bold text-brand-900 mb-2">Security</h3>
+                    <p class="text-sm text-slate-500 mb-6">Manage your password and account security</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+                            <div>
+                                <p class="text-sm font-medium text-brand-900">Password</p>
+                                <p class="text-xs text-slate-500">Last changed 30 days ago</p>
+                            </div>
+                            <button class="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-100 transition text-sm font-medium">
+                                Change Password
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+                            <div>
+                                <p class="text-sm font-medium text-brand-900">Two-Factor Authentication</p>
+                                <p class="text-xs text-slate-500">Add an extra layer of security</p>
+                            </div>
+                            <button class="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-900 transition text-sm font-medium">
+                                Enable
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="bg-white rounded-2xl shadow-sm border border-red-200 p-8 mt-6">
+                    <h3 class="text-xl font-bold text-red-600 mb-2">Danger Zone</h3>
+                    <p class="text-sm text-slate-500 mb-6">Irreversible actions for your account</p>
+                    
+                    <div class="flex items-center justify-between p-4 bg-red-50 rounded-xl border border-red-100">
+                        <div>
+                            <p class="text-sm font-medium text-red-900">Delete Account</p>
+                            <p class="text-xs text-red-600">Permanently remove your account and all data</p>
+                        </div>
+                        <button onclick="logout()" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition text-sm font-medium">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ==========================================
+        // AUTHENTICATION CHECK
+        // ==========================================
+        const user = JSON.parse(localStorage.getItem('authenticage_user'));
+        
+        if (!user) {
+            window.location.href = 'auth.html';
+        }
+
+        // ==========================================
+        // IMAGE UPLOAD HANDLING
+        // ==========================================
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            
+            if (!file) return;
+
+            // Check file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size must be less than 5MB');
+                return;
+            }
+
+            // Check file type
+            if (!file.type.startsWith('image/')) {
+                alert('Please upload an image file');
+                return;
+            }
+
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const imageData = e.target.result;
+                
+                // Save to localStorage
+                localStorage.setItem('authenticage_profile_photo', imageData);
+                
+                // Update display
+                updateProfilePicture(imageData);
+            };
+            
+            reader.readAsDataURL(file);
+        }
+
+        function updateProfilePicture(imageData) {
+            const preview = document.getElementById('profilePicturePreview');
+            const initials = document.getElementById('profilePictureInitials');
+            const removeBtn = document.getElementById('removePhotoBtn');
+            
+            if (imageData) {
+                preview.src = imageData;
+                preview.classList.remove('hidden');
+                initials.classList.add('hidden');
+                removeBtn.classList.remove('hidden');
+                
+                // Update navbar avatar too
+                const navInitials = document.getElementById('navInitials');
+                if (navInitials) {
+                    navInitials.innerHTML = `<img src="${imageData}" class="w-full h-full rounded-full object-cover">`;
+                }
+            } else {
+                preview.classList.add('hidden');
+                initials.classList.remove('hidden');
+                removeBtn.classList.add('hidden');
+            }
+        }
+
+        function removeProfilePhoto() {
+            if (confirm('Remove your profile photo?')) {
+                localStorage.removeItem('authenticage_profile_photo');
+                updateProfilePicture(null);
+                
+                // Reset navbar to initials
+                const navInitials = document.getElementById('navInitials');
+                const firstName = document.getElementById('firstName').value || 'J';
+                const lastName = document.getElementById('lastName').value || 'D';
+                if (navInitials) {
+                    navInitials.textContent = `${firstName[0]}${lastName[0]}`.toUpperCase();
+                }
+            }
+        }
+
+        // ==========================================
+        // LOAD PROFILE DATA
+        // ==========================================
+        function loadProfile() {
+            const profile = JSON.parse(localStorage.getItem('authenticage_profile')) || {};
+            const baseUser = JSON.parse(localStorage.getItem('authenticage_user')) || {};
+            const savedPhoto = localStorage.getItem('authenticage_profile_photo');
+
+            // If profile doesn't exist yet, derive from base user
+            if (!profile.firstName && !profile.lastName) {
+                const nameParts = baseUser.name.split(' ');
+                profile.firstName = nameParts[0] || '';
+                profile.lastName = nameParts.slice(1).join(' ') || '';
+                profile.email = baseUser.email || '';
+            }
+
+            // Populate form fields
+            document.getElementById('firstName').value = profile.firstName || '';
+            document.getElementById('lastName').value = profile.lastName || '';
+            document.getElementById('email').value = profile.email || baseUser.email || '';
+            document.getElementById('phone').value = profile.phone || '';
+            document.getElementById('age').value = profile.age || '';
+            document.getElementById('place').value = profile.place || '';
+
+            // Load profile picture if exists
+            if (savedPhoto) {
+                updateProfilePicture(savedPhoto);
+            }
+
+            // Update display elements
+            updateDisplay(profile, baseUser);
+        }
+
+        function updateDisplay(profile, baseUser) {
+            const firstName = profile.firstName || baseUser.name.split(' ')[0];
+            const lastName = profile.lastName || '';
+            const fullName = `${firstName} ${lastName}`.trim();
+            const email = profile.email || baseUser.email;
+            const initials = `${firstName[0] || ''}${lastName[0] || ''}`.toUpperCase();
+
+            // Update avatar initials (if no photo)
+            const initialsEl = document.getElementById('profilePictureInitials');
+            if (initialsEl && !localStorage.getItem('authenticage_profile_photo')) {
+                initialsEl.textContent = initials || 'U';
+            }
+
+            // Update display name
+            const nameEl = document.getElementById('profileDisplayName');
+            if (nameEl) nameEl.textContent = fullName || 'User';
+
+            // Update display email
+            const emailEl = document.getElementById('profileDisplayEmail');
+            if (emailEl) emailEl.textContent = email;
+
+            // Update navbar
+            const navInitials = document.getElementById('navInitials');
+            const navName = document.getElementById('navName');
+            if (navInitials && !localStorage.getItem('authenticage_profile_photo')) {
+                navInitials.textContent = initials || 'U';
+            }
+            if (navName) navName.textContent = firstName;
+        }
+
+        // ==========================================
+        // SAVE PROFILE
+        // ==========================================
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const profile = {
+                firstName: document.getElementById('firstName').value.trim(),
+                lastName: document.getElementById('lastName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                age: document.getElementById('age').value.trim(),
+                place: document.getElementById('place').value.trim(),
+                updatedAt: new Date().toISOString()
+            };
+
+            // Save to localStorage
+            localStorage.setItem('authenticage_profile', JSON.stringify(profile));
+
+            // Also update the base user name so Dashboard picks it up
+            const baseUser = JSON.parse(localStorage.getItem('authenticage_user')) || {};
+            baseUser.name = `${profile.firstName} ${profile.lastName}`.trim();
+            localStorage.setItem('authenticage_user', JSON.stringify(baseUser));
+
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.remove('hidden');
+            successMsg.classList.add('flex');
+            
+            setTimeout(() => {
+                successMsg.classList.add('hidden');
+                successMsg.classList.remove('flex');
+            }, 2500);
+
+            // Update display immediately
+            updateDisplay(profile, baseUser);
+
+            console.log('Profile saved:', profile);
+        });
+
+        // ==========================================
+        // LOGOUT
+        // ==========================================
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('authenticage_user');
+                localStorage.removeItem('authenticage_profile');
+                localStorage.removeItem('authenticage_profile_photo');
+                window.location.href = 'auth.html';
+            }
+        }
+
+        // Load profile on page load
+        loadProfile();
+    </script>
+</body>
+</html>
